@@ -110,6 +110,10 @@
           <strong>Result:</strong> up to 2,000% faster than manual entry and
           800% faster than the previous automated tool.
         </p>
+        <p class="note">
+          I can't show it: I built it for a former employer, so it is a
+          private corporate project.
+        </p>
       </article>
 
       <article class="project">
@@ -184,7 +188,7 @@
         software company I built a tool from scratch and modernized legacy
         systems, and I currently develop Angular and .NET applications at a
         cybersecurity company, where I also handle vulnerabilities and apply
-        security best practices. Outside work I inline skate and swim.
+        security best practices. Outside work I inline skate, swim and garden.
       </p>
 
       <h3>Technologies</h3>
@@ -197,10 +201,22 @@
 
     <section id="contact" class="section contact">
       <h2>Tell me about your project</h2>
-      <!-- TODO: contact method still to be decided (form, obfuscated email or WhatsApp). -->
-      <p>
-        <button type="button" class="button" disabled aria-disabled="true">Request a quote</button>
-      </p>
+      <form id="contact-form" class="contact-form" data-msg-sending="Sending…" data-msg-success="Thanks! I will get back to you soon." data-msg-error="Could not send. Please try again later." action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="fcd70df4-9cdc-4ddb-b6d1-509e81cb91fb">
+        <input type="hidden" name="subject" value="New quote request from danielmedrano.dev">
+        <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>Name
+          <input type="text" name="name" required autocomplete="name">
+        </label>
+        <label>Email
+          <input type="email" name="email" required autocomplete="email">
+        </label>
+        <label>Tell me what you need
+          <textarea name="message" rows="5" required></textarea>
+        </label>
+        <button type="submit" class="button">Request a quote</button>
+        <p id="contact-status" class="note" role="status" aria-live="polite"></p>
+      </form>
       <p>
         <a href="https://www.linkedin.com/in/daniel-medrano-huerta/" target="_blank" rel="noopener">LinkedIn</a>
         ·
@@ -208,5 +224,6 @@
       </p>
     </section>
   </main>
+  <script src="../contact.js"></script>
 </body>
 </html>
